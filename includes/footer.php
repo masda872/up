@@ -13,23 +13,23 @@
         <div class="footer-links">
             <div class="footer-col">
                 <h4>Разделы</h4>
-                <a href="/planets/index.php">Планеты</a>
-                <a href="/stars/index.php">Звёзды</a>
-                <a href="/missions/index.php">Миссии</a>
-                <a href="/facts/index.php">Факты</a>
+                <a href="<?= BASE_URL ?>/planets/index.php">Планеты</a>
+                <a href="<?= BASE_URL ?>/stars/index.php">Звёзды</a>
+                <a href="<?= BASE_URL ?>/missions/index.php">Миссии</a>
+                <a href="<?= BASE_URL ?>/facts/index.php">Факты</a>
             </div>
             <div class="footer-col">
                 <h4>Интерактив</h4>
-                <a href="/quiz/index.php">Викторина</a>
-                <a href="/quiz/results.php">Рейтинг</a>
-                <a href="/search.php">Поиск</a>
+                <a href="<?= BASE_URL ?>/quiz/index.php">Викторина</a>
+                <a href="<?= BASE_URL ?>/quiz/results.php">Рейтинг</a>
+                <a href="<?= BASE_URL ?>/search.php">Поиск</a>
             </div>
             <div class="footer-col">
                 <h4>Аккаунт</h4>
-                <a href="/auth/login.php">Войти</a>
-                <a href="/auth/register.php">Регистрация</a>
-                <a href="/user/profile.php">Профиль</a>
-                <a href="/user/favorites.php">Избранное</a>
+                <a href="<?= BASE_URL ?>/auth/login.php">Войти</a>
+                <a href="<?= BASE_URL ?>/auth/register.php">Регистрация</a>
+                <a href="<?= BASE_URL ?>/user/profile.php">Профиль</a>
+                <a href="<?= BASE_URL ?>/user/favorites.php">Избранное</a>
             </div>
         </div>
     </div>
@@ -41,6 +41,6 @@
     </div>
 </footer>
 
-<script src="/js/main.js"></script>
+<script src="<?= BASE_URL ?>/js/main.js"></script>
 </body>
 </html>
