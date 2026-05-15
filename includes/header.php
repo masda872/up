@@ -2,11 +2,14 @@
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/config.php';
 $user = getCurrentUser();
+// Принудительно устанавливаем кодировку для всего вывода
+header('Content-Type: text/html; charset=utf-8');
 ?>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= isset($pageTitle) ? e($pageTitle) . ' — ' : '' ?>Энциклопедия космоса</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
