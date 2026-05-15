@@ -4,12 +4,12 @@ require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/functions.php';
 
 $id = (int)($_GET['id'] ?? 0);
-if (!$id) { header('Location: /planets/index.php'); exit; }
+if (!$id) { header('Location: ' . BASE_URL . '/planets/index.php'); exit; }
 
 $planet = $pdo->prepare("SELECT * FROM planets WHERE id = ?");
 $planet->execute([$id]);
 $planet = $planet->fetch();
-if (!$planet) { header('Location: /planets/index.php'); exit; }
+if (!$planet) { header('Location: ' . BASE_URL . '/planets/index.php'); exit; }
 
 incrementViews($pdo, 'planets', $id);
 
@@ -25,7 +25,7 @@ $commentError = '';
 $commentSuccess = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['comment'])) {
     if (!$user) {
-        header('Location: /auth/login.php');
+        header('Location: ' . BASE_URL . '/auth/login.php');
         exit;
     }
     if (!verifyCsrfToken($_POST['csrf_token'] ?? '')) {
@@ -54,9 +54,9 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="object-hero">
     <div class="container">
         <div class="breadcrumb">
-            <a href="/index.php">Главная</a>
+            <a href="<?= BASE_URL ?>/index.php">Главная</a>
             <span class="sep">›</span>
-            <a href="/planets/index.php">Планеты</a>
+            <a href="<?= BASE_URL ?>/planets/index.php">Планеты</a>
             <span class="sep">›</span>
             <span class="current"><?= e($planet['name']) ?></span>
         </div>
@@ -110,7 +110,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <?= $favorited ? '⭐ В избранном' : '☆ В избранное' ?>
                     </button>
 
-                    <a href="/planets/index.php" class="btn btn-outline">← Все планеты</a>
+                    <a href="<?= BASE_URL ?>/planets/index.php" class="btn btn-outline">← Все планеты</a>
                 </div>
             </div>
         </div>
@@ -159,7 +159,7 @@ require_once __DIR__ . '/../includes/header.php';
             <?php else: ?>
             <div class="comment-form mt-24" style="text-align:center;">
                 <p style="color:var(--text-muted);font-size:0.875rem;">
-                    <a href="/auth/login.php">Войдите</a>, чтобы оставить комментарий
+                    <a href="<?= BASE_URL ?>/auth/login.php">Войдите</a>, чтобы оставить комментарий
                 </p>
             </div>
             <?php endif; ?>

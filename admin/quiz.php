@@ -8,7 +8,7 @@ $pageTitle = 'Управление викториной';
 
 if (($_GET['action'] ?? '') === 'delete') {
     $pdo->prepare("DELETE FROM quiz_questions WHERE id = ?")->execute([(int)$_GET['id']]);
-    header('Location: /admin/quiz.php?msg=success:Вопрос+удалён.'); exit;
+    header('Location: ' . BASE_URL . '/admin/quiz.php?msg=success:Вопрос+удалён.'); exit;
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -76,7 +76,7 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
                 <div style="display:flex;gap:12px;">
                     <button type="submit" class="btn btn-primary"><?= $editQ?'Сохранить':'Добавить' ?></button>
-                    <?php if ($editQ): ?><a href="/admin/quiz.php" class="btn btn-outline">Отмена</a><?php endif; ?>
+                    <?php if ($editQ): ?><a href="<?= BASE_URL ?>/admin/quiz.php" class="btn btn-outline">Отмена</a><?php endif; ?>
                 </div>
             </form>
         </div>

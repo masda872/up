@@ -4,12 +4,12 @@ require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/functions.php';
 
 $id = (int)($_GET['id'] ?? 0);
-if (!$id) { header('Location: /stars/index.php'); exit; }
+if (!$id) { header('Location: ' . BASE_URL . '/stars/index.php'); exit; }
 
 $stmt = $pdo->prepare("SELECT * FROM stars WHERE id = ?");
 $stmt->execute([$id]);
 $star = $stmt->fetch();
-if (!$star) { header('Location: /stars/index.php'); exit; }
+if (!$star) { header('Location: ' . BASE_URL . '/stars/index.php'); exit; }
 
 incrementViews($pdo, 'stars', $id);
 
@@ -23,7 +23,7 @@ $comments  = getApprovedComments($pdo, 'star', $id);
 $commentError = '';
 $commentSuccess = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['comment'])) {
-    if (!$user) { header('Location: /auth/login.php'); exit; }
+    if (!$user) { header('Location: ' . BASE_URL . '/auth/login.php'); exit; }
     if (!verifyCsrfToken($_POST['csrf_token'] ?? '')) {
         $commentError = 'Неверный токен.';
     } else {
@@ -47,9 +47,9 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="object-hero">
     <div class="container">
         <div class="breadcrumb">
-            <a href="/index.php">Главная</a>
+            <a href="<?= BASE_URL ?>/index.php">Главная</a>
             <span class="sep">›</span>
-            <a href="/stars/index.php">Звёзды</a>
+            <a href="<?= BASE_URL ?>/stars/index.php">Звёзды</a>
             <span class="sep">›</span>
             <span class="current"><?= e($star['name']) ?></span>
         </div>
@@ -93,7 +93,7 @@ require_once __DIR__ . '/../includes/header.php';
                     >
                         <?= $favorited ? '⭐ В избранном' : '☆ В избранное' ?>
                     </button>
-                    <a href="/stars/index.php" class="btn btn-outline">← Все звёзды</a>
+                    <a href="<?= BASE_URL ?>/stars/index.php" class="btn btn-outline">← Все звёзды</a>
                 </div>
             </div>
         </div>
@@ -132,7 +132,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
             <?php else: ?>
             <div class="comment-form mt-24" style="text-align:center;">
-                <p style="color:var(--text-muted);font-size:0.875rem;"><a href="/auth/login.php">Войдите</a>, чтобы оставить комментарий</p>
+                <p style="color:var(--text-muted);font-size:0.875rem;"><a href="<?= BASE_URL ?>/auth/login.php">Войдите</a>, чтобы оставить комментарий</p>
             </div>
             <?php endif; ?>
         </div>

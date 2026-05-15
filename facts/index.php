@@ -25,7 +25,7 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="section">
     <div class="container">
         <div class="breadcrumb">
-            <a href="/index.php">Главная</a>
+            <a href="<?= BASE_URL ?>/index.php">Главная</a>
             <span class="sep">›</span>
             <span class="current">Факты</span>
         </div>
@@ -36,7 +36,7 @@ require_once __DIR__ . '/../includes/header.php';
         <!-- Фильтр по категориям -->
         <div class="filter-bar">
             <span style="color:var(--text-muted);font-size:0.85rem;align-self:center;">Категория:</span>
-            <a href="/facts/index.php" class="btn btn-sm <?= !$category ? 'btn-primary' : 'btn-outline' ?>">Все</a>
+            <a href="<?= BASE_URL ?>/facts/index.php" class="btn btn-sm <?= !$category ? 'btn-primary' : 'btn-outline' ?>">Все</a>
             <?php foreach ($categories as $cat): ?>
             <a href="?category=<?= urlencode($cat) ?>" class="btn btn-sm <?= $category === $cat ? 'btn-primary' : 'btn-outline' ?>">
                 <?= e($cat) ?>
@@ -62,7 +62,7 @@ require_once __DIR__ . '/../includes/header.php';
         <?php if (!$facts): ?>
             <p style="color:var(--text-muted);text-align:center;padding:40px 0;">
                 В этой категории пока нет фактов.
-                <a href="/facts/index.php">Показать все</a>
+                <a href="<?= BASE_URL ?>/facts/index.php">Показать все</a>
             </p>
         <?php endif; ?>
     </div>

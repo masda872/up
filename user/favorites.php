@@ -48,9 +48,9 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="section">
     <div class="container">
         <div class="breadcrumb">
-            <a href="/index.php">Главная</a>
+            <a href="<?= BASE_URL ?>/index.php">Главная</a>
             <span class="sep">›</span>
-            <a href="/user/profile.php">Профиль</a>
+            <a href="<?= BASE_URL ?>/user/profile.php">Профиль</a>
             <span class="sep">›</span>
             <span class="current">Избранное</span>
         </div>
@@ -65,9 +65,9 @@ require_once __DIR__ . '/../includes/header.php';
                 <div style="font-size:4rem;margin-bottom:16px;">☆</div>
                 <p>Добавляй планеты, звёзды и миссии в избранное,<br>нажимая «☆ В избранное» на их страницах.</p>
                 <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-                    <a href="/planets/index.php" class="btn btn-outline">🪐 Планеты</a>
-                    <a href="/stars/index.php"   class="btn btn-outline">⭐ Звёзды</a>
-                    <a href="/missions/index.php" class="btn btn-outline">🚀 Миссии</a>
+                    <a href="<?= BASE_URL ?>/planets/index.php" class="btn btn-outline">🪐 Планеты</a>
+                    <a href="<?= BASE_URL ?>/stars/index.php"   class="btn btn-outline">⭐ Звёзды</a>
+                    <a href="<?= BASE_URL ?>/missions/index.php" class="btn btn-outline">🚀 Миссии</a>
                 </div>
             </div>
         <?php endif; ?>
@@ -88,7 +88,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                     </div>
                     <div class="card-footer">
-                        <a href="/planets/view.php?id=<?= $p['id'] ?>" class="btn btn-outline btn-sm">Открыть</a>
+                        <a href="<?= BASE_URL ?>/planets/view.php?id=<?= $p['id'] ?>" class="btn btn-outline btn-sm">Открыть</a>
                         <button class="btn btn-danger btn-sm" onclick="toggleFavorite('planet', <?= $p['id'] ?>, this); this.closest('.card').remove();">✕ Убрать</button>
                     </div>
                 </div>
@@ -114,7 +114,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                     </div>
                     <div class="card-footer">
-                        <a href="/stars/view.php?id=<?= $s['id'] ?>" class="btn btn-outline btn-sm">Открыть</a>
+                        <a href="<?= BASE_URL ?>/stars/view.php?id=<?= $s['id'] ?>" class="btn btn-outline btn-sm">Открыть</a>
                         <button class="btn btn-danger btn-sm" onclick="toggleFavorite('star', <?= $s['id'] ?>, this); this.closest('.card').remove();">✕ Убрать</button>
                     </div>
                 </div>
@@ -140,7 +140,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                     </div>
                     <div class="card-footer">
-                        <a href="/missions/view.php?id=<?= $m['id'] ?>" class="btn btn-outline btn-sm">Открыть</a>
+                        <a href="<?= BASE_URL ?>/missions/view.php?id=<?= $m['id'] ?>" class="btn btn-outline btn-sm">Открыть</a>
                         <button class="btn btn-danger btn-sm" onclick="toggleFavorite('mission', <?= $m['id'] ?>, this); this.closest('.card').remove();">✕ Убрать</button>
                     </div>
                 </div>

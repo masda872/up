@@ -37,7 +37,7 @@ require_once __DIR__ . '/includes/header.php';
     <div class="container" style="max-width:900px;">
         <h1 class="section-title">🔍 Поиск</h1>
 
-        <form action="/search.php" method="GET" style="margin-bottom:32px;">
+        <form action="<?= BASE_URL ?>/search.php" method="GET" style="margin-bottom:32px;">
             <div style="display:flex;gap:12px;">
                 <input
                     type="text"
@@ -72,7 +72,7 @@ require_once __DIR__ . '/includes/header.php';
             <div class="search-results-section">
                 <div class="search-results-title">🪐 Планеты (<?= count($results['planets']) ?>)</div>
                 <?php foreach ($results['planets'] as $item): ?>
-                <a href="/planets/view.php?id=<?= $item['id'] ?>" class="search-result-item" style="text-decoration:none;">
+                <a href="<?= BASE_URL ?>/planets/view.php?id=<?= $item['id'] ?>" class="search-result-item" style="text-decoration:none;">
                     <div style="font-size:2rem;flex-shrink:0;">🪐</div>
                     <div>
                         <div style="font-weight:600;color:var(--text-primary);margin-bottom:4px;"><?= e($item['name']) ?></div>
@@ -88,7 +88,7 @@ require_once __DIR__ . '/includes/header.php';
             <div class="search-results-section">
                 <div class="search-results-title">⭐ Звёзды (<?= count($results['stars']) ?>)</div>
                 <?php foreach ($results['stars'] as $item): ?>
-                <a href="/stars/view.php?id=<?= $item['id'] ?>" class="search-result-item" style="text-decoration:none;">
+                <a href="<?= BASE_URL ?>/stars/view.php?id=<?= $item['id'] ?>" class="search-result-item" style="text-decoration:none;">
                     <div style="font-size:2rem;flex-shrink:0;">⭐</div>
                     <div>
                         <div style="font-weight:600;color:var(--text-primary);margin-bottom:4px;"><?= e($item['name']) ?></div>
@@ -104,7 +104,7 @@ require_once __DIR__ . '/includes/header.php';
             <div class="search-results-section">
                 <div class="search-results-title">🚀 Миссии (<?= count($results['missions']) ?>)</div>
                 <?php foreach ($results['missions'] as $item): ?>
-                <a href="/missions/view.php?id=<?= $item['id'] ?>" class="search-result-item" style="text-decoration:none;">
+                <a href="<?= BASE_URL ?>/missions/view.php?id=<?= $item['id'] ?>" class="search-result-item" style="text-decoration:none;">
                     <div style="font-size:2rem;flex-shrink:0;">🛸</div>
                     <div>
                         <div style="font-weight:600;color:var(--text-primary);margin-bottom:4px;"><?= e($item['name']) ?></div>
@@ -120,7 +120,7 @@ require_once __DIR__ . '/includes/header.php';
             <div class="search-results-section">
                 <div class="search-results-title">💡 Факты (<?= count($results['facts']) ?>)</div>
                 <?php foreach ($results['facts'] as $item): ?>
-                <a href="/facts/index.php" class="search-result-item" style="text-decoration:none;">
+                <a href="<?= BASE_URL ?>/facts/index.php" class="search-result-item" style="text-decoration:none;">
                     <div style="font-size:2rem;flex-shrink:0;">💡</div>
                     <div>
                         <div style="font-weight:600;color:var(--text-primary);margin-bottom:4px;"><?= e($item['title']) ?></div>

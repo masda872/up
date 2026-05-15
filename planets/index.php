@@ -18,7 +18,7 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="section">
     <div class="container">
         <div class="breadcrumb">
-            <a href="/index.php">Главная</a>
+            <a href="<?= BASE_URL ?>/index.php">Главная</a>
             <span class="sep">›</span>
             <span class="current">Планеты</span>
         </div>
@@ -38,7 +38,7 @@ require_once __DIR__ . '/../includes/header.php';
 
         <div class="cards-grid">
             <?php foreach ($planets as $planet): ?>
-            <a href="/planets/view.php?id=<?= $planet['id'] ?>" class="card" style="text-decoration:none;color:inherit;">
+            <a href="<?= BASE_URL ?>/planets/view.php?id=<?= $planet['id'] ?>" class="card" style="text-decoration:none;color:inherit;">
                 <div class="card-img-placeholder">🪐</div>
                 <div class="card-body">
                     <h3 class="card-title"><?= e($planet['name']) ?></h3>

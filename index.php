@@ -33,8 +33,8 @@ require_once __DIR__ . '/includes/header.php';
             и открывай бесконечные тайны Вселенной.
         </p>
         <div class="hero-actions">
-            <a href="/planets/index.php" class="btn btn-primary btn-lg">🪐 Исследовать планеты</a>
-            <a href="/quiz/index.php" class="btn btn-outline btn-lg">🧠 Пройти викторину</a>
+            <a href="<?= BASE_URL ?>/planets/index.php" class="btn btn-primary btn-lg">🪐 Исследовать планеты</a>
+            <a href="<?= BASE_URL ?>/quiz/index.php" class="btn btn-outline btn-lg">🧠 Пройти викторину</a>
         </div>
     </div>
 </section>
@@ -71,7 +71,7 @@ require_once __DIR__ . '/includes/header.php';
             <div class="random-fact-label">Знаешь ли ты?</div>
             <div class="random-fact-title"><?= e($randomFact['title']) ?></div>
             <div class="random-fact-text"><?= e($randomFact['content']) ?></div>
-            <a href="/facts/index.php" class="btn btn-outline mt-16">Все факты →</a>
+            <a href="<?= BASE_URL ?>/facts/index.php" class="btn btn-outline mt-16">Все факты →</a>
         </div>
     </div>
 </section>
@@ -85,11 +85,11 @@ require_once __DIR__ . '/includes/header.php';
                 <h2 class="section-title">🪐 Планеты Солнечной системы</h2>
                 <p class="section-subtitle">Изучи планеты нашей звёздной системы</p>
             </div>
-            <a href="/planets/index.php" class="btn btn-outline">Все планеты →</a>
+            <a href="<?= BASE_URL ?>/planets/index.php" class="btn btn-outline">Все планеты →</a>
         </div>
         <div class="cards-grid cards-grid-4">
             <?php foreach ($topPlanets as $planet): ?>
-            <a href="/planets/view.php?id=<?= $planet['id'] ?>" class="card" style="text-decoration:none;">
+            <a href="<?= BASE_URL ?>/planets/view.php?id=<?= $planet['id'] ?>" class="card" style="text-decoration:none;">
                 <div class="card-img-placeholder">🪐</div>
                 <div class="card-body">
                     <h3 class="card-title"><?= e($planet['name']) ?></h3>
@@ -114,11 +114,11 @@ require_once __DIR__ . '/includes/header.php';
                 <h2 class="section-title">🚀 Космические миссии</h2>
                 <p class="section-subtitle">Величайшие экспедиции в истории космонавтики</p>
             </div>
-            <a href="/missions/index.php" class="btn btn-outline">Все миссии →</a>
+            <a href="<?= BASE_URL ?>/missions/index.php" class="btn btn-outline">Все миссии →</a>
         </div>
         <div class="cards-grid">
             <?php foreach ($topMissions as $mission): ?>
-            <a href="/missions/view.php?id=<?= $mission['id'] ?>" class="card" style="text-decoration:none;">
+            <a href="<?= BASE_URL ?>/missions/view.php?id=<?= $mission['id'] ?>" class="card" style="text-decoration:none;">
                 <div class="card-img-placeholder">🛸</div>
                 <div class="card-body">
                     <h3 class="card-title"><?= e($mission['name']) ?></h3>
@@ -140,7 +140,7 @@ require_once __DIR__ . '/includes/header.php';
     <div class="container text-center">
         <h2 class="section-title">Проверь свои знания о космосе!</h2>
         <p class="section-subtitle">10 вопросов, которые заставят тебя думать как астронавт 🧑‍🚀</p>
-        <a href="/quiz/index.php" class="btn btn-primary btn-lg">Начать викторину 🚀</a>
+        <a href="<?= BASE_URL ?>/quiz/index.php" class="btn btn-primary btn-lg">Начать викторину 🚀</a>
     </div>
 </section>
 

@@ -107,7 +107,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <div style="display:flex;gap:12px;">
                     <button type="submit" class="btn btn-primary"><?= $editPlanet ? 'Сохранить изменения' : 'Добавить' ?></button>
                     <?php if ($editPlanet): ?>
-                    <a href="/admin/planets.php" class="btn btn-outline">Отмена</a>
+                    <a href="<?= BASE_URL ?>/admin/planets.php" class="btn btn-outline">Отмена</a>
                     <?php endif; ?>
                 </div>
             </form>

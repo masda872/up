@@ -1,21 +1,7 @@
 <?php
 require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/config.php';
 $user = getCurrentUser();
-
-// Определяем базовый URL автоматически
-$protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-$host = $_SERVER['HTTP_HOST'];
-$scriptDir = dirname($_SERVER['SCRIPT_NAME']);
-// Убираем имя файла, оставляем только папку
-$base = rtrim(str_replace('\\', '/', $scriptDir), '/');
-// Если файл в подпапке (planets/, admin/ и т.д.) — поднимаемся на уровень выше
-$depth = substr_count(trim($base, '/'), '/');
-if ($depth > 0) {
-    $parts = explode('/', trim($base, '/'));
-    array_pop($parts);
-    $base = '/' . implode('/', $parts);
-}
-define('BASE_URL', $base);
 ?>
 <!DOCTYPE html>
 <html lang="ru">

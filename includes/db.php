@@ -1,12 +1,15 @@
 <?php
-define('DB_HOST', 'localhost');
+require_once __DIR__ . '/config.php';
+
+define('DB_HOST', 'sql206.infinityfree.com');
+define('DB_PORT', '3306');
 define('DB_NAME', 'space_encyclopedia');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 define('DB_CHARSET', 'utf8mb4');
 
 try {
-    $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=" . DB_CHARSET;
+    $dsn = "mysql:host=" . DB_HOST . ";port=" . DB_PORT . ";dbname=" . DB_NAME . ";charset=" . DB_CHARSET;
     $options = [
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,

@@ -16,7 +16,7 @@ if (($_GET['action'] ?? '') === 'toggle_block') {
         $u = $stmt->fetch();
         $pdo->prepare("UPDATE users SET is_blocked = ? WHERE id = ?")->execute([$u['is_blocked'] ? 0 : 1, $uid]);
     }
-    header('Location: /admin/users.php');
+    header('Location: ' . BASE_URL . '/admin/users.php');
     exit;
 }
 
@@ -30,7 +30,7 @@ if (($_GET['action'] ?? '') === 'toggle_role') {
         $newRole = $u['role'] === 'admin' ? 'user' : 'admin';
         $pdo->prepare("UPDATE users SET role = ? WHERE id = ?")->execute([$newRole, $uid]);
     }
-    header('Location: /admin/users.php');
+    header('Location: ' . BASE_URL . '/admin/users.php');
     exit;
 }
 

@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_result'])) {
         $stmt = $pdo->prepare("INSERT INTO quiz_results (user_id, username, score, total) VALUES (?, ?, ?, ?)");
         $stmt->execute([$userId, $username, $score, $total]);
     }
-    header('Location: /quiz/results.php');
+    header('Location: ' . BASE_URL . '/quiz/results.php');
     exit;
 }
 
@@ -29,7 +29,7 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="section">
     <div class="container">
         <div class="breadcrumb">
-            <a href="/index.php">Главная</a>
+            <a href="<?= BASE_URL ?>/index.php">Главная</a>
             <span class="sep">›</span>
             <span class="current">Викторина</span>
         </div>
@@ -93,8 +93,8 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php endif; ?>
                         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
                             <button type="submit" class="btn btn-primary btn-lg">💾 Сохранить результат</button>
-                            <a href="/quiz/index.php" class="btn btn-outline btn-lg">🔄 Сыграть снова</a>
-                            <a href="/quiz/results.php" class="btn btn-outline btn-lg">🏆 Таблица рекордов</a>
+                            <a href="<?= BASE_URL ?>/quiz/index.php" class="btn btn-outline btn-lg">🔄 Сыграть снова</a>
+                            <a href="<?= BASE_URL ?>/quiz/results.php" class="btn btn-outline btn-lg">🏆 Таблица рекордов</a>
                         </div>
                     </form>
                 </div>

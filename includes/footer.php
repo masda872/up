@@ -3,7 +3,7 @@
 <footer class="site-footer">
     <div class="container footer-inner">
         <div class="footer-brand">
-            <a href="/index.php" class="logo">
+            <a href="<?= BASE_URL ?>/index.php" class="logo">
                 <span class="logo-icon">🚀</span>
                 <span class="logo-text">КосмоЭнциклопедия</span>
             </a>

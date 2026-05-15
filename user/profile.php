@@ -36,7 +36,7 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="section">
     <div class="container">
         <div class="breadcrumb">
-            <a href="/index.php">Главная</a>
+            <a href="<?= BASE_URL ?>/index.php">Главная</a>
             <span class="sep">›</span>
             <span class="current">Личный кабинет</span>
         </div>
@@ -60,7 +60,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
             <?php if (isAdmin()): ?>
             <div style="margin-left:auto;">
-                <a href="/admin/index.php" class="btn btn-primary">⚙️ Панель администратора</a>
+                <a href="<?= BASE_URL ?>/admin/index.php" class="btn btn-primary">⚙️ Панель администратора</a>
             </div>
             <?php endif; ?>
         </div>
@@ -124,9 +124,9 @@ require_once __DIR__ . '/../includes/header.php';
         <?php endif; ?>
 
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a href="/quiz/index.php" class="btn btn-primary">🧠 Пройти викторину</a>
-            <a href="/user/favorites.php" class="btn btn-outline">⭐ Моё избранное</a>
-            <a href="/auth/logout.php" class="btn btn-danger">Выйти</a>
+            <a href="<?= BASE_URL ?>/quiz/index.php" class="btn btn-primary">🧠 Пройти викторину</a>
+            <a href="<?= BASE_URL ?>/user/favorites.php" class="btn btn-outline">⭐ Моё избранное</a>
+            <a href="<?= BASE_URL ?>/auth/logout.php" class="btn btn-danger">Выйти</a>
         </div>
     </div>
 </section>

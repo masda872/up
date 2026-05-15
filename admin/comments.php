@@ -9,14 +9,14 @@ $pageTitle = 'Модерация комментариев';
 // Одобрить
 if (($_GET['action'] ?? '') === 'approve') {
     $pdo->prepare("UPDATE comments SET is_approved = 1 WHERE id = ?")->execute([(int)$_GET['id']]);
-    header('Location: /admin/comments.php?msg=approved');
+    header('Location: ' . BASE_URL . '/admin/comments.php?msg=approved');
     exit;
 }
 
 // Удалить
 if (($_GET['action'] ?? '') === 'delete') {
     $pdo->prepare("DELETE FROM comments WHERE id = ?")->execute([(int)$_GET['id']]);
-    header('Location: /admin/comments.php?msg=deleted');
+    header('Location: ' . BASE_URL . '/admin/comments.php?msg=deleted');
     exit;
 }
 

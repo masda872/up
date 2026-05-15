@@ -29,7 +29,7 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="section">
     <div class="container">
         <div class="breadcrumb">
-            <a href="/index.php">Главная</a>
+            <a href="<?= BASE_URL ?>/index.php">Главная</a>
             <span class="sep">›</span>
             <span class="current">Звёзды</span>
         </div>
@@ -54,7 +54,7 @@ require_once __DIR__ . '/../includes/header.php';
 
         <div class="cards-grid">
             <?php foreach ($stars as $star): ?>
-            <a href="/stars/view.php?id=<?= $star['id'] ?>" class="card" style="text-decoration:none;color:inherit;">
+            <a href="<?= BASE_URL ?>/stars/view.php?id=<?= $star['id'] ?>" class="card" style="text-decoration:none;color:inherit;">
                 <div class="card-img-placeholder">⭐</div>
                 <div class="card-body">
                     <h3 class="card-title"><?= e($star['name']) ?></h3>

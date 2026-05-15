@@ -8,7 +8,7 @@ $pageTitle = 'Управление звёздами';
 
 if (($_GET['action'] ?? '') === 'delete') {
     $pdo->prepare("DELETE FROM stars WHERE id = ?")->execute([(int)$_GET['id']]);
-    header('Location: /admin/stars.php?msg=success:Звезда+удалена.'); exit;
+    header('Location: ' . BASE_URL . '/admin/stars.php?msg=success:Звезда+удалена.'); exit;
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -75,7 +75,7 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
                 <div style="display:flex;gap:12px;">
                     <button type="submit" class="btn btn-primary"><?= $editStar?'Сохранить':'Добавить' ?></button>
-                    <?php if ($editStar): ?><a href="/admin/stars.php" class="btn btn-outline">Отмена</a><?php endif; ?>
+                    <?php if ($editStar): ?><a href="<?= BASE_URL ?>/admin/stars.php" class="btn btn-outline">Отмена</a><?php endif; ?>
                 </div>
             </form>
         </div>

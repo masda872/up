@@ -4,7 +4,7 @@ require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/functions.php';
 
 if (isLoggedIn()) {
-    header('Location: /index.php');
+    header('Location: ' . BASE_URL . '/index.php');
     exit;
 }
 
@@ -115,7 +115,7 @@ require_once __DIR__ . '/../includes/header.php';
 
         <p style="text-align:center;margin-top:20px;font-size:0.875rem;color:var(--text-muted);">
             Нет аккаунта?
-            <a href="/auth/register.php" style="color:var(--accent-blue);">Зарегистрироваться</a>
+            <a href="<?= BASE_URL ?>/auth/register.php" style="color:var(--accent-blue);">Зарегистрироваться</a>
         </p>
     </div>
 </div>
